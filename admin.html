@@ -44,7 +44,7 @@ const SINGLE = {
 };
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-let catalogue = [], world = [], data, tab = 'projects', pass = '', dirty = false, busy = 0;
+let platform = 'all', catalogue = [], world = [], data, tab = 'projects', pass = '', dirty = false, busy = 0;
 const say = (t) => { $('msg').textContent = t; alertBar(t); };
 const alertBar = (t) => { $('save').textContent = busy ? 'Uploading…' : 'Save and publish'; $('save').disabled = busy > 0; };
 const changed = () => { dirty = true; };
@@ -138,11 +138,19 @@ function render(open) {
   if (tab === 'texts') return renderTexts();
   if (SINGLE[tab]) { $('items').replaceChildren(...SINGLE[tab].map((f) => field(data, f))); return; }
   const items = data[tab];
+  const shown = tab === 'projects' && platform !== 'all' ? items.filter((p) => (p.platform || 'wordpress') === platform) : items;
+  const filter = tab !== 'projects' ? [] : [el('p', { className: 'tabs' }, ...[['all', 'All'], ['wordpress', 'WordPress'], ['shopify', 'Shopify']].map(([value, label]) => {
+    const count = value === 'all' ? items.length : items.filter((p) => (p.platform || 'wordpress') === value).length;
+    const b = el('button', { textContent: label + ' (' + count + ')', onclick: () => { platform = value; render(); } });
+    b.setAttribute('aria-pressed', platform === value);
+    return b;
+  }))];
   const picker = tab === 'countries' ? [el('label', {}, 'Add a country', countryPicker(items))] : [];
-  $('items').replaceChildren(...picker, ...items.map((item, i) => {
-    const move = (to) => { if (to < 0 || to >= items.length) return; items.splice(to, 0, items.splice(i, 1)[0]); changed(); render(); };
+  $('items').replaceChildren(...filter, ...picker, ...shown.map((item, i) => {
+    // up and down move within the list on screen
+    const move = (to) => { if (to < 0 || to >= shown.length) return; const a = items.indexOf(item), b = items.indexOf(shown[to]); items.splice(a, 1); items.splice(b, 0, item); changed(); render(); };
     return el('details', { open: item === open },
-      el('summary', { textContent: (i + 1) + '. ' + (item.name || item.title || 'Untitled') }),
+      el('summary', { textContent: (i + 1) + '. ' + (item.name || item.title || item.company || item.value || 'Untitled') + (tab === 'projects' ? ' — ' + (item.platform === 'shopify' ? 'Shopify' : 'WordPress') : '') }),
       ...FIELDS[tab].map((f) => field(item, f)),
       el('p', { className: 'row' },
         el('button', { textContent: '↑ Up', onclick: () => move(i - 1) }),
@@ -150,7 +158,7 @@ function render(open) {
         el('button', { textContent: 'Delete', onclick: (e) => {
           // second tap confirms
           if (e.target.textContent === 'Delete') { e.target.textContent = 'Tap again to delete'; return; }
-          items.splice(i, 1); changed(); render();
+          items.splice(items.indexOf(item), 1); changed(); render();
         } })));
   }));
 }
@@ -161,7 +169,7 @@ function countryPicker(items) {
   return s;
 }
 
-$('add').onclick = () => { const item = {}; data[tab].unshift(item); changed(); render(item); };
+$('add').onclick = () => { const item = tab === 'projects' && platform !== 'all' ? { platform } : {}; data[tab].unshift(item); changed(); render(item); };
 $('save').onclick = async () => {
   try {
     data = (await api('/api/content', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...data, globe: { ...data.globe, locations: data.countries }, countries: undefined }) })).data;
