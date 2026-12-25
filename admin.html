@@ -20,7 +20,7 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px sol
 <main>
   <h1>Portfolio Dashboard</h1>
   <form id="login"><label>Password<input id="pass" type="password" required autocomplete="current-password"></label><p><button class="main">Log in</button></p></form>
-  <div id="app" hidden><div class="tabs" id="tabs"></div><p><button id="add">+ Add new</button></p><div id="items"></div></div>
+  <div id="app" hidden><div class="tabs" id="tabs"></div><p class="tabs"><button id="add">+ Add new</button><span class="tabs" id="plat"></span></p><div id="items"></div></div>
   <p id="msg" role="status"></p>
 </main>
 <footer id="bar" hidden><button class="main" id="save">Save and publish</button><a href="/" target="_blank">View site</a></footer>
@@ -136,19 +136,21 @@ function render(open) {
     return b;
   }));
   $('add').hidden = !FIELDS[tab];
+  $('plat').replaceChildren();
   if (tab === 'texts') return renderTexts();
   if (SINGLE[tab]) { $('items').replaceChildren(...SINGLE[tab].map((f) => field(data, f))); return; }
   const items = data[tab];
   const shown = split(tab) && platform !== 'all' ? items.filter((p) => (p.platform || 'wordpress') === platform) : items;
-  const filter = !split(tab) ? [] : [el('p', { className: 'tabs' }, ...[['all', 'All'], ['wordpress', 'WordPress'], ['shopify', 'Shopify']].map(([value, label]) => {
+  const filter = !split(tab) ? [] : [['all', 'All'], ['wordpress', 'WordPress'], ['shopify', 'Shopify']].map(([value, label]) => {
     const count = value === 'all' ? items.length : items.filter((p) => (p.platform || 'wordpress') === value).length;
     const b = el('button', { textContent: label + ' (' + count + ')', onclick: () => { platform = value; render(); } });
     b.setAttribute('aria-pressed', platform === value);
     return b;
-  }))];
+  });
+  $('plat').replaceChildren(...filter);
   const picker = tab === 'countries' ? [el('label', {}, 'Add a country', countryPicker(items))] : [];
   const bulk = tab === 'gallery' ? [el('label', {}, 'Upload many images at once' + (platform === 'all' ? ' (WordPress; choose Shopify above for Shopify)' : ' to ' + platform), bulkInput())] : [];
-  $('items').replaceChildren(...filter, ...bulk, ...picker, ...shown.map((item, i) => {
+  $('items').replaceChildren(...bulk, ...picker, ...shown.map((item, i) => {
     // up and down move within the list on screen
     const move = (to) => { if (to < 0 || to >= shown.length) return; const a = items.indexOf(item), b = items.indexOf(shown[to]); items.splice(a, 1); items.splice(b, 0, item); changed(); render(); };
     return el('details', { open: item === open },
