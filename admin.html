@@ -28,7 +28,7 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px sol
 const FIELDS = {
   projects: [['name','Project name'],['platform','Platform','select'],['category','Category (e.g. WordPress · Elementor)'],['year','Year'],['liveUrl','Live website link'],['image','Project image','image'],['description','Description','area'],['highlights','Highlights (one per line)','lines'],['stack','Tags (one per line)','lines']],
   services: [['name','Service name'],['platform','Platform','select'],['description','Description','area'],['image','Service image','image']],
-  gallery: [['src','Image','image'],['title','Title'],['category','Category']],
+  gallery: [['src','Image','image'],['platform','Platform','select'],['title','Title'],['category','Category']],
   skills: [['name','Skill'],['category','Filter tab (CMS & Builders, Code & Dynamic, Commerce & Growth)'],['note','Short note']],
   experience: [['company','Company'],['role','Role'],['period','Period'],['location','Client / location'],['summary','Summary','area'],['focus','Tags (one per line)','lines']],
   stats: [['value','Big value'],['label','Label']],
@@ -44,7 +44,7 @@ const SINGLE = {
 };
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-const split = (name) => name === 'projects' || name === 'services';
+const split = (name) => ['projects', 'services', 'gallery'].includes(name);
 let platform = 'all', catalogue = [], world = [], data, tab = 'projects', pass = '', dirty = false, busy = 0;
 const say = (t) => { $('msg').textContent = t; alertBar(t); };
 const alertBar = (t) => { $('save').textContent = busy ? 'Uploading…' : 'Save and publish'; $('save').disabled = busy > 0; };
@@ -147,7 +147,8 @@ function render(open) {
     return b;
   }))];
   const picker = tab === 'countries' ? [el('label', {}, 'Add a country', countryPicker(items))] : [];
-  $('items').replaceChildren(...filter, ...picker, ...shown.map((item, i) => {
+  const bulk = tab === 'gallery' ? [el('label', {}, 'Upload many images at once' + (platform === 'all' ? ' (WordPress; choose Shopify above for Shopify)' : ' to ' + platform), bulkInput())] : [];
+  $('items').replaceChildren(...filter, ...bulk, ...picker, ...shown.map((item, i) => {
     // up and down move within the list on screen
     const move = (to) => { if (to < 0 || to >= shown.length) return; const a = items.indexOf(item), b = items.indexOf(shown[to]); items.splice(a, 1); items.splice(b, 0, item); changed(); render(); };
     return el('details', { open: item === open },
@@ -162,6 +163,25 @@ function render(open) {
           items.splice(items.indexOf(item), 1); changed(); render();
         } })));
   }));
+}
+
+function bulkInput() {
+  const input = el('input', { type: 'file', accept: 'image/*', multiple: true });
+  const to = platform === 'shopify' ? 'shopify' : 'wordpress';
+  input.onchange = async () => {
+    const files = [...input.files];
+    let done = 0;
+    busy++;
+    for (const file of files) {
+      say('Uploading ' + (done + 1) + ' of ' + files.length + '…');
+      try { data.gallery.unshift({ src: await upload(file), platform: to, title: '', category: '' }); done++; changed(); }
+      catch (err) { busy--; render(); say(file.name + ': ' + err.message); return; }
+    }
+    busy--;
+    render();
+    say(done + ' images uploaded. Press Save to publish.');
+  };
+  return input;
 }
 
 function countryPicker(items) {
