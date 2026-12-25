@@ -1,0 +1,7 @@
+{
+  "name": "kawsar-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node dev.js" },
+  "dependencies": { "@vercel/blob": "2.9.0" }
+}

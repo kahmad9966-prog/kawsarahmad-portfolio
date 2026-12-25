@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portfolio Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f4f4ef;color:#111}
+main{max-width:760px;margin:0 auto;padding:16px 16px 100px}
+input,textarea,select{width:100%;font:inherit;padding:10px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#111}
+textarea{min-height:80px}label{display:block;margin-top:10px;font-weight:600;font-size:13px}
+button{font:inherit;font-weight:600;padding:9px 14px;border:1px solid #bbb;border-radius:8px;background:#fff;cursor:pointer}
+.main{background:#c8ff00;border-color:#a8d600}.tabs,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tabs button[aria-pressed=true]{background:#111;color:#fff}
+details{background:#fff;border:1px solid #ddd;border-radius:12px;margin-top:12px;padding:12px}
+summary{cursor:pointer;font-weight:700}img{max-width:180px;max-height:120px;border-radius:8px;display:block;margin:6px 0}
+footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center}
+[hidden]{display:none!important}
+</style>
+<main>
+  <h1>Portfolio Dashboard</h1>
+  <form id="login"><label>Password<input id="pass" type="password" required autocomplete="current-password"></label><p><button class="main">Log in</button></p></form>
+  <div id="app" hidden><div class="tabs" id="tabs"></div><p><button id="add">+ Add new</button></p><div id="items"></div></div>
+  <p id="msg" role="status"></p>
+</main>
+<footer id="bar" hidden><button class="main" id="save">Save and publish</button><a href="/" target="_blank">View site</a></footer>
+<script>
+const FIELDS = {
+  projects: [['name','Project name'],['platform','Platform','select'],['category','Category (e.g. WordPress · Elementor)'],['year','Year'],['liveUrl','Live website link'],['image','Project image','image'],['description','Description','area'],['highlights','Highlights (one per line)','lines'],['stack','Tags (one per line)','lines']],
+  services: [['name','Service name'],['description','Description','area'],['image','Service image','image']],
+  gallery: [['src','Image','image'],['title','Title'],['category','Category']],
+  skills: [['name','Skill'],['category','Filter tab (CMS & Builders, Code & Dynamic, Commerce & Growth)'],['note','Short note']],
+  experience: [['company','Company'],['role','Role'],['period','Period'],['location','Client / location'],['summary','Summary','area'],['focus','Tags (one per line)','lines']],
+  stats: [['value','Big value'],['label','Label']],
+  countries: [['name','Name'],['code','Country code (2 letters, for the flag)'],['lat','Latitude'],['lon','Longitude']],
+  sections: [['title','Heading'],['text','Text','area'],['image','Image','image'],['buttonText','Button text'],['link','Button link'],['cards','Cards, one per line: Title | text','lines'],['style','Background','select',['light','dark']],['after','Show after','select',['experience','hero','gallery','about','services','projects','globe','ai','contact']]],
+};
+const SINGLE = {
+  pictures: [['images.hero','Your photo (transparent PNG/WEBP looks best)','image']],
+  contact: [['contact.email','Email'],['contact.whatsapp','WhatsApp link (https://wa.me/880...)'],['contact.linkedin','LinkedIn link'],['contact.facebook','Facebook link'],['contact.cv','CV link']],
+  earth: [['globe.title','Heading'],['globe.subtitle','Subtitle'],['globe.hub.name','Home: name'],['globe.hub.code','Home: country code'],['globe.hub.lat','Home: latitude'],['globe.hub.lon','Home: longitude']],
+  ai: [['ai.badge','Badge'],['ai.title','Heading (Enter for new line)','area'],['ai.subtitle','Description','area'],['ai.logo','Centre logo text'],['ai.nodes','Six icon names (one per line)','lines'],['ai.cards','Cards, one per line: Title | text','cards']],
+  other: [['intro','Opening animation word'],['hidden','Hide sections (one per line: hero, gallery, about, services, projects, experience, globe, ai, contact)','lines']],
+};
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+let catalogue = [], world = [], data, tab = 'projects', pass = '', dirty = false, busy = 0;
+const say = (t) => { $('msg').textContent = t; alertBar(t); };
+const alertBar = (t) => { $('save').textContent = busy ? 'Uploading…' : 'Save and publish'; $('save').disabled = busy > 0; };
+const changed = () => { dirty = true; };
+addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
+
+async function api(url, options = {}) {
+  const res = await fetch(url, { ...options, headers: { 'x-admin-password': encodeURIComponent(pass), ...options.headers } });
+  const out = await res.json().catch(() => ({ error: 'Server error ' + res.status }));
+  if (!res.ok || out.error) throw new Error(out.error);
+  return out;
+}
+
+$('login').onsubmit = async (e) => {
+  e.preventDefault();
+  pass = $('pass').value;
+  try {
+    // An empty body with a wrong content type checks the password without uploading.
+    const check = await fetch('/api/upload', { method: 'POST', headers: { 'x-admin-password': encodeURIComponent(pass) } });
+    if (check.status === 401) throw new Error('Wrong password');
+    const saved = (await api('/api/content?format=json')).data;
+    const base = await (await fetch('/defaults.json')).json();
+    data = { ...base, ...saved };
+    data.countries = saved?.globe?.locations || base.countries;
+    data.texts ||= {}; data.sections ||= []; data.hidden ||= [];
+    catalogue = await (await fetch('/texts.json')).json();
+    world = await (await fetch('/countries.json')).json();
+    $('login').hidden = true; $('app').hidden = $('bar').hidden = false;
+    say(''); render();
+  } catch (err) { say(err.message); }
+};
+
+async function upload(file) {
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const c = el('canvas', { width: Math.round(bmp.width * scale), height: Math.round(bmp.height * scale) });
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  const blob = await new Promise((ok) => c.toBlob(ok, 'image/webp', 0.85));
+  return (await api('/api/upload', { method: 'POST', headers: { 'content-type': blob.type }, body: blob })).url;
+}
+
+function field(item, [key, title, type, options]) {
+  const path = key.split('.'); key = path.pop();
+  path.forEach((p) => { item = item[p] ||= {}; });
+  if (type === 'cards') {
+    const box = el('textarea', { value: (item[key] || []).map((c) => c.title + ' | ' + c.text).join('\n') });
+    box.oninput = () => { item[key] = box.value.split('\n').filter(Boolean).map((l) => { const [t, ...r] = l.split('|'); return { title: t.trim(), text: r.join('|').trim() }; }); changed(); };
+    return el('label', {}, title, box);
+  }
+  if (type === 'image') {
+    const img = el('img', { src: item[key] || '', hidden: !item[key], alt: '' });
+    const input = el('input', { type: 'file', accept: 'image/*' });
+    input.onchange = async () => {
+      if (!input.files[0]) return;
+      busy++; say('Uploading image…');
+      try { item[key] = await upload(input.files[0]); img.src = item[key]; img.hidden = false; changed(); busy--; say('Image uploaded. Press Save to publish.'); }
+      catch (err) { busy--; say(err.message); }
+    };
+    return el('label', {}, title, img, input);
+  }
+  let input;
+  if (type === 'select') input = el('select', {}, ...(options || ['wordpress', 'shopify']).map((v) => el('option', { value: v, textContent: v })));
+  else input = el(type === 'area' || type === 'lines' ? 'textarea' : 'input');
+  input.value = type === 'lines' ? (item[key] || []).join('\n') : item[key] || (type === 'select' ? (options || ['wordpress'])[0] : '');
+  input.oninput = () => { item[key] = type === 'lines' ? input.value.split('\n') : input.value; changed(); };
+  return el('label', {}, title, input);
+}
+
+function renderTexts() {
+  const search = el('input', { placeholder: 'Search the text you want to change' });
+  const list = el('div');
+  const draw = () => {
+    const q = search.value.toLowerCase();
+    list.replaceChildren(...catalogue.filter((t) => (t + ' ' + (data.texts[t] || '')).toLowerCase().includes(q)).map((t) => {
+      const box = el('textarea', { value: data.texts[t] || t, rows: 2 });
+      box.oninput = () => { if (box.value === t || !box.value) delete data.texts[t]; else data.texts[t] = box.value; changed(); };
+      return el('label', {}, t.slice(0, 90), box);
+    }));
+  };
+  search.oninput = draw; draw();
+  $('items').replaceChildren(search, list);
+}
+
+function render(open) {
+  const names = [...Object.keys(FIELDS), ...Object.keys(SINGLE), 'texts'];
+  $('tabs').replaceChildren(...names.map((name) => {
+    const b = el('button', { textContent: name[0].toUpperCase() + name.slice(1) + (FIELDS[name] ? ' (' + data[name].length + ')' : ''), onclick: () => { tab = name; render(); } });
+    b.setAttribute('aria-pressed', name === tab);
+    return b;
+  }));
+  $('add').hidden = !FIELDS[tab];
+  if (tab === 'texts') return renderTexts();
+  if (SINGLE[tab]) { $('items').replaceChildren(...SINGLE[tab].map((f) => field(data, f))); return; }
+  const items = data[tab];
+  const picker = tab === 'countries' ? [el('label', {}, 'Add a country', countryPicker(items))] : [];
+  $('items').replaceChildren(...picker, ...items.map((item, i) => {
+    const move = (to) => { if (to < 0 || to >= items.length) return; items.splice(to, 0, items.splice(i, 1)[0]); changed(); render(); };
+    return el('details', { open: item === open },
+      el('summary', { textContent: (i + 1) + '. ' + (item.name || item.title || 'Untitled') }),
+      ...FIELDS[tab].map((f) => field(item, f)),
+      el('p', { className: 'row' },
+        el('button', { textContent: '↑ Up', onclick: () => move(i - 1) }),
+        el('button', { textContent: '↓ Down', onclick: () => move(i + 1) }),
+        el('button', { textContent: 'Delete', onclick: (e) => {
+          // second tap confirms
+          if (e.target.textContent === 'Delete') { e.target.textContent = 'Tap again to delete'; return; }
+          items.splice(i, 1); changed(); render();
+        } })));
+  }));
+}
+
+function countryPicker(items) {
+  const s = el('select', {}, el('option', { textContent: 'Choose…', value: '' }), ...world.map((c, i) => el('option', { textContent: c.name, value: i })));
+  s.onchange = () => { const c = world[s.value]; if (!c) return; const item = { ...c }; items.unshift(item); changed(); render(item); };
+  return s;
+}
+
+$('add').onclick = () => { const item = {}; data[tab].unshift(item); changed(); render(item); };
+$('save').onclick = async () => {
+  try {
+    data = (await api('/api/content', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...data, globe: { ...data.globe, locations: data.countries }, countries: undefined }) })).data;
+    data.countries = data.globe.locations; data.texts ||= {}; data.sections ||= []; data.hidden ||= [];
+    dirty = false; render(); say('Saved. The site updates within a minute — reload it.');
+  } catch (err) { say(err.message); }
+};
+</script>

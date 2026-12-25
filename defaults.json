@@ -1,0 +1,610 @@
+{
+ "projects": [
+  {
+   "id": "pizza-party-don-peppino",
+   "platform": "wordpress",
+   "number": "01",
+   "category": "WordPress \u00b7 Elementor",
+   "name": "Pizza Party Don Peppino",
+   "stack": [
+    "WordPress",
+    "Elementor Pro",
+    "Responsive UI",
+    "Speed Optimization"
+   ],
+   "description": "An appetizing, conversion-focused catering and event website for an authentic wood-fired pizza experience, featuring instant event booking flows and mobile-first menus.",
+   "highlights": [
+    "Custom catering inquiry & event booking flow designed for mobile visitors",
+    "Lightweight visual presentation preserving rich artisanal food photography",
+    "Structured local SEO schema and fast asset delivery"
+   ],
+   "image": "images/project_pizza_peppino.webp",
+   "liveUrl": "https://pizzapartydonpeppino.com.au/",
+   "client": "Don Peppino Hospitality",
+   "year": "2025"
+  },
+  {
+   "id": "target-precise-ads",
+   "platform": "wordpress",
+   "number": "02",
+   "category": "WordPress \u00b7 JetEngine",
+   "name": "Target Precise Ads",
+   "stack": [
+    "WordPress",
+    "JetEngine",
+    "JetSmartFilters",
+    "Dynamic Architecture"
+   ],
+   "description": "A high-contrast performance marketing agency platform built with dynamic JetEngine content models, interactive case study filtering, and lead-capture architecture.",
+   "highlights": [
+    "Dynamic case study & service architecture driven by JetEngine CPTs",
+    "Instant multi-criteria filtering powered by JetSmartFilters",
+    "Conversion-engineered landing pages built for paid traffic campaigns"
+   ],
+   "image": "images/project_target_precise.webp",
+   "liveUrl": "https://targetpreciseads.com",
+   "client": "Target Precise Agency",
+   "year": "2025"
+  },
+  {
+   "id": "daabin-auctions",
+   "platform": "wordpress",
+   "number": "03",
+   "category": "WooCommerce \u00b7 E-Commerce",
+   "name": "Daabin Auctions",
+   "stack": [
+    "WordPress",
+    "WooCommerce",
+    "Custom PHP",
+    "Auction Workflows"
+   ],
+   "description": "A scalable online auction and marketplace platform built on WooCommerce with real-time bidding states, structured product catalogs, and secure user dashboards.",
+   "highlights": [
+    "End-to-end WooCommerce auction engine with clear bid status & timers",
+    "Fast catalog browsing across high-volume collectible categories",
+    "Hardened checkout flow and responsive buyer dashboard"
+   ],
+   "image": "images/project_daabin_auctions.webp",
+   "liveUrl": "https://daabinauctions.com",
+   "client": "Daabin Marketplace",
+   "year": "2024"
+  },
+  {
+   "id": "ukwas-resources",
+   "platform": "wordpress",
+   "number": "04",
+   "category": "Custom Website Development",
+   "name": "UKWAS Resources",
+   "stack": [
+    "Custom Web Development",
+    "HTML5",
+    "CSS3",
+    "PHP",
+    "Accessibility"
+   ],
+   "description": "A structured institutional resource and certification portal engineered for clarity, fast document retrieval, and accessible navigation across stakeholder groups.",
+   "highlights": [
+    "Clean hierarchical document library with intuitive search and taxonomy",
+    "Accessible contrast, keyboard navigation, and mobile readability",
+    "Modular content templates for effortless ongoing publishing"
+   ],
+   "image": "images/project_ukwas_resources.webp",
+   "liveUrl": "https://ukwas.org.uk",
+   "client": "UKWAS Certification Standard",
+   "year": "2024"
+  },
+  {
+   "platform": "wordpress",
+   "id": "netanel-kimchi-co-",
+   "number": "05",
+   "category": "WordPress \u00b7 Elementor",
+   "name": "Netanel Kimchi & Co.",
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Responsive Design"
+   ],
+   "description": "A multilingual website (English, French, Hebrew) for a boutique law firm in Israel, covering practice areas, legal articles and consultation booking.",
+   "highlights": [
+    "Three-language site structure",
+    "Practice area and article pages",
+    "Consultation booking calls to action"
+   ],
+   "liveUrl": "https://nkimchilaw.com/",
+   "client": "Legal",
+   "year": "2026",
+   "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fnkimchilaw.com%2F?w=1200&h=750"
+  },
+  {
+   "platform": "wordpress",
+   "id": "cerebellum-psychiatric-institute",
+   "number": "06",
+   "category": "LearnDash \u00b7 WooCommerce",
+   "name": "Cerebellum Psychiatric Institute",
+   "stack": [
+    "LearnDash",
+    "WooCommerce",
+    "Responsive Design"
+   ],
+   "description": "An online PMHNP certification review platform with course packages, a question bank and student login.",
+   "highlights": [
+    "Course and bundle sales with cart",
+    "Knowledge checks and question bank",
+    "Student account access"
+   ],
+   "liveUrl": "https://cerebellumpmhnp.com/",
+   "client": "Education",
+   "year": "2026",
+   "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fcerebellumpmhnp.com%2F?w=1200&h=750"
+  },
+  {
+   "platform": "wordpress",
+   "id": "a1-elite-motorcycle-training",
+   "number": "07",
+   "category": "WordPress \u00b7 WooCommerce",
+   "name": "A1 Elite Motorcycle Training",
+   "stack": [
+    "WordPress",
+    "WooCommerce",
+    "Responsive Design"
+   ],
+   "description": "A website for a family-run motorcycle training school in Gateshead, with course guides, prices and CBT booking.",
+   "highlights": [
+    "Course and licence guides",
+    "Online booking path",
+    "Local area landing pages"
+   ],
+   "liveUrl": "https://a1motorcycle.co.uk/",
+   "client": "Training",
+   "year": "2026",
+   "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fa1motorcycle.co.uk%2F?w=1200&h=750"
+  },
+  {
+   "platform": "wordpress",
+   "id": "avantec-security-management",
+   "number": "08",
+   "category": "WordPress \u00b7 Elementor",
+   "name": "Avantec Security Management",
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Responsive Design"
+   ],
+   "description": "A corporate website for a Singapore security company presenting services, careers and quote enquiries.",
+   "highlights": [
+    "Service overview pages",
+    "Careers section",
+    "Enquiry and quote forms"
+   ],
+   "liveUrl": "https://avantecm.com/",
+   "client": "Security",
+   "year": "2026",
+   "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Favantecm.com%2F?w=1200&h=750"
+  },
+  {
+   "platform": "wordpress",
+   "id": "mari-jane-law",
+   "number": "09",
+   "category": "WordPress \u00b7 Elementor",
+   "name": "Mari Jane Law",
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Responsive Design"
+   ],
+   "description": "An author website for a romantic comedy series, showcasing books, awards and reader reviews.",
+   "highlights": [
+    "Book pages with Amazon links",
+    "Awards and reviews sections",
+    "Blog and newsletter signup"
+   ],
+   "liveUrl": "https://marijanelaw.com/",
+   "client": "Author",
+   "year": "2026",
+   "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fmarijanelaw.com%2F?w=1200&h=750"
+  },
+  {
+   "platform": "wordpress",
+   "id": "indoor-air-quality-pros",
+   "number": "10",
+   "category": "WordPress \u00b7 Elementor",
+   "name": "Indoor Air Quality Pros",
+   "stack": [
+    "WordPress",
+    "Elementor",
+    "Responsive Design"
+   ],
+   "description": "A website for a veteran-owned indoor air quality inspection company serving the Carolinas, with service packages and inspection booking.",
+   "highlights": [
+    "Inspection packages with clear pricing",
+    "Online booking and enquiry forms",
+    "Separate residential and commercial pages"
+   ],
+   "liveUrl": "https://indoorairqualitypros.com/",
+   "client": "Home Services",
+   "year": "2026",
+   "image": "images/project_iaq.webp"
+  }
+ ],
+ "services": [
+  {
+   "number": "01",
+   "name": "WordPress Website Development",
+   "description": "Production-grade WordPress architectures built for speed, security, and effortless editorial management across global teams.",
+   "image": "images/marquee_tech_startup.webp"
+  },
+  {
+   "number": "02",
+   "name": "Elementor Website Design",
+   "description": "Bespoke visual layouts crafted in Elementor Pro with clean global design systems, zero bloat, and fluid responsiveness.",
+   "image": "images/marquee_creative_agency.webp"
+  },
+  {
+   "number": "03",
+   "name": "WooCommerce Development",
+   "description": "High-converting online stores and custom auction workflows with streamlined checkout journeys and payment reliability.",
+   "image": "images/project_daabin_auctions.webp"
+  },
+  {
+   "number": "04",
+   "name": "Shopify Store Development",
+   "description": "Brand-first Shopify storefronts engineered for clear merchandising, rapid mobile browsing, and higher average order value.",
+   "image": "images/marquee_luxury_fashion.webp"
+  },
+  {
+   "number": "05",
+   "name": "Custom WordPress Development",
+   "description": "Tailored PHP templates, custom functionality, and bespoke integrations when off-the-shelf plugins are not enough.",
+   "image": "images/project_ukwas_resources.webp"
+  },
+  {
+   "number": "06",
+   "name": "JetEngine & Dynamic Websites",
+   "description": "Data-driven directories, multi-filter listings, and custom post architectures powered by JetEngine and JetSmartFilters.",
+   "image": "images/marquee_architecture_studio.webp"
+  },
+  {
+   "number": "07",
+   "name": "Website Redesign",
+   "description": "Strategic visual and UX transformations that elevate outdated websites into modern, authoritative digital flagships.",
+   "image": "images/marquee_fintech_saas.webp"
+  },
+  {
+   "number": "08",
+   "name": "Website Speed Optimization",
+   "description": "Asset optimization, caching strategy, and Core Web Vitals tuning to achieve sub-second rendering and stronger search rankings.",
+   "image": "images/project_target_precise.webp"
+  },
+  {
+   "number": "09",
+   "name": "Responsive Website Development",
+   "description": "Precision layout engineering tested across desktop, tablet, and mobile viewports so every interaction feels intentional.",
+   "image": "images/marquee_wellness_ecommerce.webp"
+  }
+ ],
+ "gallery": [
+  {
+   "src": "images/marquee_creative_agency.webp",
+   "title": "Elementa Studio",
+   "category": "Creative Agency \u00b7 WordPress"
+  },
+  {
+   "src": "images/marquee_fintech_saas.webp",
+   "title": "Finova Platform",
+   "category": "SaaS Dashboard \u00b7 UI Architecture"
+  },
+  {
+   "src": "images/marquee_luxury_fashion.webp",
+   "title": "Aethel Resort",
+   "category": "Luxury Fashion \u00b7 Shopify"
+  },
+  {
+   "src": "images/marquee_architecture_studio.webp",
+   "title": "Arc / Form",
+   "category": "Architecture \u00b7 Webflow"
+  },
+  {
+   "src": "images/marquee_wellness_ecommerce.webp",
+   "title": "Aurora Botanicals",
+   "category": "Skincare \u00b7 WooCommerce"
+  },
+  {
+   "src": "images/marquee_tech_startup.webp",
+   "title": "Nexus B2B",
+   "category": "Tech Startup \u00b7 Elementor Pro"
+  },
+  {
+   "src": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fpizzapartydonpeppino.com.au%2F?w=1200&h=750",
+   "title": "Don Peppino",
+   "category": "Hospitality \u00b7 Elementor"
+  },
+  {
+   "src": "images/project_target_precise.webp",
+   "title": "Target Precise Ads",
+   "category": "Growth Agency \u00b7 JetEngine"
+  },
+  {
+   "src": "images/project_daabin_auctions.webp",
+   "title": "Daabin Auctions",
+   "category": "Marketplace \u00b7 WooCommerce"
+  },
+  {
+   "src": "images/project_ukwas_resources.webp",
+   "title": "UKWAS Resources",
+   "category": "Portal \u00b7 Custom Build"
+  }
+ ],
+ "skills": [
+  {
+   "name": "WordPress",
+   "category": "CMS & Builders",
+   "note": "Custom themes, blocks & scalable architecture"
+  },
+  {
+   "name": "Elementor & Elementor Pro",
+   "category": "CMS & Builders",
+   "note": "Pixel-accurate responsive systems"
+  },
+  {
+   "name": "JetEngine",
+   "category": "Code & Dynamic",
+   "note": "Custom post types, relations & listings"
+  },
+  {
+   "name": "JetSmartFilters",
+   "category": "Code & Dynamic",
+   "note": "AJAX faceted search & instant filtering"
+  },
+  {
+   "name": "WooCommerce",
+   "category": "Commerce & Growth",
+   "note": "Custom checkout & conversion flows"
+  },
+  {
+   "name": "Shopify",
+   "category": "CMS & Builders",
+   "note": "High-converting storefront builds"
+  },
+  {
+   "name": "Wix Studio",
+   "category": "CMS & Builders",
+   "note": "Interactive grid & fluid brand sites"
+  },
+  {
+   "name": "Webflow",
+   "category": "CMS & Builders",
+   "note": "Motion-rich CMS marketing sites"
+  },
+  {
+   "name": "HTML5",
+   "category": "Code & Dynamic",
+   "note": "Semantic, accessible markup"
+  },
+  {
+   "name": "CSS3",
+   "category": "Code & Dynamic",
+   "note": "Modern layouts, grid & fluid typography"
+  },
+  {
+   "name": "PHP",
+   "category": "Code & Dynamic",
+   "note": "Hooks, filters & WordPress templating"
+  },
+  {
+   "name": "JavaScript",
+   "category": "Code & Dynamic",
+   "note": "Interactive DOM & API integrations"
+  },
+  {
+   "name": "SEO",
+   "category": "Commerce & Growth",
+   "note": "Core Web Vitals & technical structure"
+  },
+  {
+   "name": "Responsive Web Design",
+   "category": "Commerce & Growth",
+   "note": "Mobile-first across every breakpoint"
+  },
+  {
+   "name": "Website Redesign",
+   "category": "Commerce & Growth",
+   "note": "Modernizing legacy brands for conversion"
+  },
+  {
+   "name": "E-commerce Development",
+   "category": "Commerce & Growth",
+   "note": "End-to-end store & auction engineering"
+  }
+ ],
+ "experience": [
+  {
+   "id": "texan-agency",
+   "company": "Texan Agency",
+   "role": "Senior Web Developer",
+   "period": "January 2026 \u2013 Present",
+   "location": "Client Solutions",
+   "summary": "Delivering WordPress, Shopify and Wix projects end to end: planning, building custom plugins and features, and shipping client work on time.",
+   "focus": [
+    "CMS Development",
+    "Custom Plugins",
+    "SEO & Performance"
+   ]
+  },
+  {
+   "id": "freelance-wp",
+   "company": "Freelance / Remote",
+   "role": "WordPress Developer",
+   "period": "2025 \u2013 2026",
+   "location": "International Clients",
+   "summary": "Built and customized responsive WordPress websites, e-commerce stores, and dynamic layouts using Elementor Pro, WooCommerce, JetEngine, and ACF, focusing on performance, clean structure, and client editability.",
+   "focus": [
+    "WordPress & Elementor Pro",
+    "WooCommerce",
+    "Dynamic Builds"
+   ]
+  },
+  {
+   "id": "freelance-seo",
+   "company": "Freelance / Remote",
+   "role": "SEO Expert",
+   "period": "2023 \u2013 2024",
+   "location": "International Clients",
+   "summary": "Managed technical SEO, on-page optimization, keyword research, Google Search Console, and GA4/GTM tracking setups to improve organic visibility and search rankings for client websites.",
+   "focus": [
+    "Technical SEO",
+    "On-Page SEO",
+    "GTM & GA4 Tracking"
+   ]
+  },
+  {
+   "id": "freelance-marketing",
+   "company": "Freelance / Remote",
+   "role": "Digital Marketer",
+   "period": "2022 \u2013 2023",
+   "location": "International Clients",
+   "summary": "Planned and executed digital marketing strategies, social media campaigns, and targeted paid ads (Google Ads & Meta Ads) to generate leads, drive website traffic, and boost client ROI.",
+   "focus": [
+    "Digital Marketing",
+    "Google Ads & Meta Ads",
+    "Campaign Strategy"
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "value": "2+ Years",
+   "label": "Professional Web Development"
+  },
+  {
+   "value": "SEO",
+   "label": "Technical & On-Page Optimization"
+  },
+  {
+   "value": "Global",
+   "label": "International Client Delivery"
+  },
+  {
+   "value": "Core Vitals",
+   "label": "Speed & Conversion Focused"
+  }
+ ],
+ "countries": [
+  {
+   "code": "gb",
+   "name": "UK",
+   "lat": 52.5,
+   "lon": -1.5
+  },
+  {
+   "code": "de",
+   "name": "Germany",
+   "lat": 51.0,
+   "lon": 10.0
+  },
+  {
+   "code": "ru",
+   "name": "Russia",
+   "lat": 55.7,
+   "lon": 37.6
+  },
+  {
+   "code": "ae",
+   "name": "UAE",
+   "lat": 24.5,
+   "lon": 54.4
+  },
+  {
+   "code": "za",
+   "name": "South Africa",
+   "lat": -29.0,
+   "lon": 25.0
+  },
+  {
+   "code": "jp",
+   "name": "Japan",
+   "lat": 36.0,
+   "lon": 138.0
+  },
+  {
+   "code": "sg",
+   "name": "Singapore",
+   "lat": 1.35,
+   "lon": 103.8
+  },
+  {
+   "code": "au",
+   "name": "Australia",
+   "lat": -27.0,
+   "lon": 134.0
+  },
+  {
+   "code": "us",
+   "name": "USA",
+   "lat": 39.0,
+   "lon": -98.0
+  },
+  {
+   "code": "ca",
+   "name": "Canada",
+   "lat": 58.0,
+   "lon": -106.0
+  }
+ ],
+ "globe": {
+  "title": "Global Presence",
+  "subtitle": "Based in Bangladesh, available for projects worldwide.",
+  "hub": {
+   "code": "bd",
+   "name": "Bangladesh",
+   "lat": 23.8,
+   "lon": 90.4
+  }
+ },
+ "ai": {
+  "badge": "Unified AI design platform",
+  "title": "Move from idea to interface\nfaster. Without losing craft",
+  "subtitle": "Turn strategy into shipped experiences with an AI design platform for research, UI systems, prototyping, and optimization.",
+  "logo": "K.",
+  "nodes": [
+   "Strategy",
+   "Research",
+   "Design",
+   "AI Tools",
+   "Assets",
+   "Insights"
+  ],
+  "cards": [
+   {
+    "title": "Discover",
+    "text": "Uncover opportunities, validate ideas, and shape the right product direction."
+   },
+   {
+    "title": "Design",
+    "text": "Turn ideas into clear, consistent interfaces that people enjoy using."
+   },
+   {
+    "title": "Build",
+    "text": "Ship fast, responsive websites on WordPress and Shopify."
+   },
+   {
+    "title": "Optimize",
+    "text": "Tune speed, SEO and Core Web Vitals for better results."
+   },
+   {
+    "title": "Grow",
+    "text": "Track what works and keep improving after launch."
+   }
+  ]
+ },
+ "contact": {
+  "email": "kahmad9966@gmail.com",
+  "whatsapp": "https://wa.me/8801975340495",
+  "linkedin": "https://www.linkedin.com/in/kawser-miah-91928234b",
+  "facebook": "https://www.facebook.com/share/1ZpYzYHRAi/",
+  "cv": "https://drive.google.com/file/d/1slDAptE2DW9U15E1-YdNVjCSJNWue9wf/view?usp=sharing"
+ },
+ "images": {
+  "hero": "images/image_e06e1b6e.webp"
+ },
+ "intro": "PORTFOLIO"
+}
