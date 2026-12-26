@@ -62,6 +62,9 @@ body.open aside{transform:none;visibility:visible}
 body.open{overflow:hidden}body.open #shade{display:block;position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.5)}
 }
 @media(prefers-reduced-motion:reduce){aside{transition:none}}
+.countries{max-height:300px;overflow:auto;margin-top:8px;display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.countries button{display:flex;align-items:center;gap:10px;text-align:left;border-radius:12px;font-weight:500}.countries button:disabled{opacity:.45;cursor:default}
+#items img.flag{display:inline-block;width:22px;height:22px;max-width:none;margin:0 8px 0 0;vertical-align:-6px;border-radius:50%}#items .countries img.flag{margin:0}
 </style>
 <button id="theme" type="button"></button>
 <form id="login"><h1>Kawsar<span style="color:#7a9c00">.</span> Dashboard</h1><label>Password<input id="pass" type="password" required autocomplete="current-password"></label><p><button class="main">Log in</button></p></form>
@@ -256,13 +259,13 @@ function render(open) {
     return b;
   });
   $('plat').replaceChildren(...filter);
-  const picker = tab === 'countries' ? [el('label', {}, 'Add a country', countryPicker(items))] : [];
+  const picker = tab === 'countries' ? [el('details', { open: true }, el('summary', { textContent: 'Add a country' }), countryPicker(items))] : [];
   const bulk = tab === 'gallery' ? [el('label', {}, 'Upload many images at once' + (platform === 'all' ? ' (WordPress; choose Shopify above for Shopify)' : ' to ' + platform), bulkInput())] : [];
   $('items').replaceChildren(...bulk, ...picker, ...shown.map((item, i) => {
     // up and down move within the list on screen
     const move = (to) => { if (to < 0 || to >= shown.length) return; const a = items.indexOf(item), b = items.indexOf(shown[to]); items.splice(a, 1); items.splice(b, 0, item); changed(); render(); };
     return el('details', { open: item === open },
-      el('summary', { textContent: (i + 1) + '. ' + (item.name || item.title || item.company || item.value || 'Untitled') + (split(tab) ? ' — ' + (item.platform === 'shopify' ? 'Shopify' : 'WordPress') : '') }),
+      el('summary', {}, ...(tab === 'countries' ? [flag(item.code)] : []), (i + 1) + '. ' + (item.name || item.title || item.company || item.value || 'Untitled') + (split(tab) ? ' — ' + (item.platform === 'shopify' ? 'Shopify' : 'WordPress') : '')),
       ...FIELDS[tab].map((f) => field(item, f)),
       el('p', { className: 'row' },
         el('button', { textContent: '↑ Up', onclick: () => move(i - 1) }),
@@ -294,10 +297,26 @@ function bulkInput() {
   return input;
 }
 
+const flag = (code) => {
+  const img = el('img', { className: 'flag', alt: '', loading: 'lazy', src: 'https://cdn.jsdelivr.net/npm/circle-flags@2.8.3/flags/' + String(code || 'xx').toLowerCase().replace(/[^a-z-]/g, '') + '.svg' });
+  return img;
+};
+
+// A searchable list, because a normal dropdown cannot show flag pictures.
 function countryPicker(items) {
-  const s = el('select', {}, el('option', { textContent: 'Choose…', value: '' }), ...world.map((c, i) => el('option', { textContent: c.name, value: i })));
-  s.onchange = () => { const c = world[s.value]; if (!c) return; const item = { ...c }; items.unshift(item); changed(); render(item); };
-  return s;
+  const search = el('input', { type: 'search', placeholder: 'Type a country name…', autocomplete: 'off' });
+  const list = el('div', { className: 'countries' });
+  const draw = () => {
+    const q = search.value.trim().toLowerCase();
+    list.replaceChildren(...world.filter((c) => c.name.toLowerCase().includes(q)).map((c) => {
+      const added = items.some((x) => String(x.code).toLowerCase() === c.code);
+      return el('button', { type: 'button', disabled: added, onclick: () => { const item = { ...c }; items.unshift(item); changed(); render(item); } },
+        flag(c.code), el('span', { textContent: c.name + (added ? ' (added)' : '') }));
+    }));
+  };
+  search.oninput = draw;
+  draw();
+  return el('div', {}, search, list);
 }
 
 $('add').onclick = () => { const item = split(tab) && platform !== 'all' ? { platform } : {}; data[tab].unshift(item); changed(); render(item); };
