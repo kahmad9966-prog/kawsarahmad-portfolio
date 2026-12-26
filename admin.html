@@ -4,27 +4,103 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Portfolio Dashboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
 <style>
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f4f4ef;color:#111}
-main{max-width:760px;margin:0 auto;padding:16px 16px 100px}
-input,textarea,select{width:100%;font:inherit;padding:10px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#111}
-textarea{min-height:80px}label{display:block;margin-top:10px;font-weight:600;font-size:13px}
-button{font:inherit;font-weight:600;padding:9px 14px;border:1px solid #bbb;border-radius:8px;background:#fff;cursor:pointer}
-.main{background:#c8ff00;border-color:#a8d600}.tabs,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tabs button[aria-pressed=true]{background:#111;color:#fff}
-details{background:#fff;border:1px solid #ddd;border-radius:12px;margin-top:12px;padding:12px}
-summary{cursor:pointer;font-weight:700}img{max-width:180px;max-height:120px;border-radius:8px;display:block;margin:6px 0}
-footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center}
-[hidden]{display:none!important}
+:root{--lime:#c8ff00;--ink:#111113;--soft:#6c6f66;--card:rgba(255,255,255,.72);--line:rgba(17,17,19,.09)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;font:14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:radial-gradient(60% 50% at 85% 0,rgba(200,255,0,.45),transparent),radial-gradient(45% 45% at 0 100%,rgba(200,255,0,.28),transparent),#eef0e8;background-attachment:fixed}
+h1,h2,.big{font-family:Kanit,system-ui,sans-serif;line-height:1.15}
+input,textarea,select{width:100%;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+textarea{min-height:84px}label{display:block;margin-top:12px;font-weight:600;font-size:12px}
+button{font:inherit;font-weight:600;padding:9px 16px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);cursor:pointer}
+.main{background:var(--lime);border-color:transparent}
+#login{max-width:360px;margin:14vh auto;background:var(--card);border:1px solid #fff;border-radius:24px;padding:28px;box-shadow:0 24px 60px rgba(17,17,19,.12)}
+#login button{width:100%}
+#app{display:flex;gap:20px;max-width:1240px;margin:0 auto;padding:16px 16px 100px}
+aside{width:220px;flex:none;position:sticky;top:16px;height:calc(100vh - 32px);overflow:auto;background:var(--ink);color:#fff;border-radius:24px;padding:16px}
+.brand{font:900 20px Kanit,sans-serif;padding:4px 10px 14px}.brand i{color:var(--lime);font-style:normal}
+#tabs{display:flex;flex-direction:column;gap:3px}
+#tabs button{display:flex;align-items:center;gap:10px;background:none;border:0;color:rgba(255,255,255,.72);border-radius:12px;text-align:left;padding:9px 12px}
+#tabs button:hover{background:rgba(255,255,255,.08)}#tabs button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+#tabs b{margin-left:auto;font-size:11px;opacity:.7}
+main{flex:1;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:4px 0 14px}.head h1{margin:0;font-size:30px}.head small{color:var(--soft)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 6px}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}.row{display:flex;gap:8px;flex-wrap:wrap}
+details,#items>label{display:block;background:var(--card);border:1px solid #fff;border-radius:18px;margin-top:10px;padding:14px 18px;box-shadow:0 8px 24px rgba(17,17,19,.05)}
+summary{cursor:pointer;font-weight:700}#items img{max-width:200px;max-height:130px;border-radius:12px;display:block;margin:8px 0}
+.hero{background:var(--ink);color:#fff;border-radius:24px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background-image:radial-gradient(50% 120% at 100% 0,rgba(200,255,0,.35),transparent)}
+.hero .big{font-size:clamp(24px,3.4vw,38px);font-weight:800;margin:6px 0}.hero em{color:var(--lime);font-style:normal}.hero p{margin:0 0 16px;opacity:.7}
+.ring{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;flex:none}.ring div{width:112px;height:112px;border-radius:50%;background:var(--ink);display:grid;place-content:center;text-align:center}.ring b{font:800 28px Kanit,sans-serif;color:var(--lime)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:12px}
+.stat{text-align:left;border-radius:20px;background:var(--card);border:1px solid #fff;padding:18px;box-shadow:0 8px 24px rgba(17,17,19,.06);transition:transform .2s}
+.stat:hover{transform:translateY(-4px)}.stat .big{display:block;font-size:40px;font-weight:800}.stat span.big{color:var(--ink)}.stat span{color:var(--soft)}.stat.on{background:var(--lime)}.stat.on span{color:var(--ink)}
+#msg{font-weight:600}
+footer{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);border-radius:99px;padding:8px 8px 8px 20px;display:flex;flex-direction:row-reverse;gap:16px;align-items:center;box-shadow:0 14px 34px rgba(17,17,19,.3)}footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){.stat{transition:none}}
+#theme{position:fixed;top:14px;right:16px;z-index:15;width:44px;height:44px;padding:0;display:grid;place-items:center}
+.head{padding-right:56px}
+:root[data-theme=dark]{color-scheme:dark;--ink:#f2f4f8;--soft:#9aa3b5;--card:rgba(21,28,45,.78);--line:rgba(255,255,255,.14)}
+:root[data-theme=dark] body{background:radial-gradient(60% 50% at 85% 0,rgba(200,255,0,.16),transparent),radial-gradient(45% 45% at 0 100%,rgba(200,255,0,.1),transparent),#0b0f1a;background-attachment:fixed}
+:root[data-theme=dark] :is(input,textarea,select,button){background:#161d2e}
+:root[data-theme=dark] :is(details,#items>label,.stat,#login){border-color:var(--line)}
+:root[data-theme=dark] .main,:root[data-theme=dark] .stat.on{background:var(--lime);color:#111113}:root[data-theme=dark] .stat.on :is(span,span.big){color:#111113}
+:root[data-theme=dark] :is(aside,footer){background:#141b2c}:root[data-theme=dark] .hero{background-color:#141b2c}:root[data-theme=dark] .ring div{background:#141b2c}
+:root[data-theme=dark] :is(.hero,footer){color:#fff}
+:root[data-theme=dark] #tabs button{background:none}:root[data-theme=dark] #tabs button[aria-pressed=true]{background:var(--lime);color:#111113}
+:root[data-theme=dark] .tabs button[aria-pressed=true]:not(#tabs button){background:var(--lime);color:#111113}
+:root[data-theme=dark] #msg{color:#111113}
+#top,#shade{display:none}
+@media(max-width:800px){
+#app{display:block;padding-top:0}
+#top{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;margin:0 -16px 14px;padding:10px 16px;background:var(--card);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#top .brand{display:block;padding:0}#top .brand i{color:#8ab000}
+#menu{width:44px;height:44px;padding:0;display:grid;place-items:center}
+#theme{top:10px;right:16px}.head{padding-right:0}
+aside{position:fixed;left:0;top:0;bottom:0;height:auto;width:min(270px,82vw);z-index:30;border-radius:0 24px 24px 0;transform:translateX(-105%);visibility:hidden;transition:transform .3s ease,visibility .3s}
+body.open aside{transform:none;visibility:visible}
+body.open{overflow:hidden}body.open #shade{display:block;position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.5)}
+}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
 </style>
-<main>
-  <h1>Portfolio Dashboard</h1>
-  <form id="login"><label>Password<input id="pass" type="password" required autocomplete="current-password"></label><p><button class="main">Log in</button></p></form>
-  <div id="app" hidden><div class="tabs" id="tabs"></div><p class="tabs"><button id="add">+ Add new</button><span class="tabs" id="plat"></span></p><div id="items"></div></div>
-  <p id="msg" role="status"></p>
-</main>
+<button id="theme" type="button"></button>
+<form id="login"><h1>Kawsar<span style="color:#7a9c00">.</span> Dashboard</h1><label>Password<input id="pass" type="password" required autocomplete="current-password"></label><p><button class="main">Log in</button></p></form>
+<div id="app" hidden>
+  <header id="top"><button id="menu" type="button" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">KAWSAR<i>.</i></div></header>
+  <div id="shade"></div>
+  <aside><div class="brand">KAWSAR<i>.</i></div><nav id="tabs"></nav></aside>
+  <main>
+    <div class="head"><div><h1 id="title"></h1><small id="today"></small></div><p class="tabs"><button id="add" class="main">+ Add new</button><span class="tabs" id="plat"></span></p></div>
+    <div id="items"></div>
+  </main>
+</div>
+<p id="msg" role="status" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:20;background:#c8ff00;border-radius:0 0 14px 14px;padding:6px 18px;margin:0;width:max-content;max-width:92vw"></p>
 <footer id="bar" hidden><button class="main" id="save">Save and publish</button><a href="/" target="_blank">View site</a></footer>
 <script>
+function drawer(open) {
+  document.body.classList.toggle('open', open);
+  document.getElementById('menu').setAttribute('aria-expanded', open);
+}
+document.getElementById('menu').onclick = () => drawer(true);
+document.getElementById('shade').onclick = () => drawer(false);
+document.getElementById('tabs').addEventListener('click', () => drawer(false), true);
+addEventListener('keydown', (e) => { if (e.key === 'Escape') drawer(false); });
+const MOON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const SUN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+function setTheme(mode) {
+  document.documentElement.dataset.theme = mode;
+  const b = document.getElementById('theme');
+  b.innerHTML = mode === 'dark' ? SUN : MOON;
+  b.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+}
+let saved;
+try { saved = localStorage.getItem('dash-theme'); } catch {}
+setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+document.getElementById('theme').onclick = () => {
+  const mode = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(mode);
+  try { localStorage.setItem('dash-theme', mode); } catch {}
+};
 const FIELDS = {
   projects: [['name','Project name'],['platform','Platform','select'],['category','Category (e.g. WordPress · Elementor)'],['year','Year'],['liveUrl','Live website link'],['image','Project image','image'],['description','Description','area'],['highlights','Highlights (one per line)','lines'],['stack','Tags (one per line)','lines']],
   services: [['name','Service name'],['platform','Platform','select'],['description','Description','area'],['image','Service image','image']],
@@ -45,8 +121,8 @@ const SINGLE = {
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const split = (name) => ['projects', 'services', 'gallery'].includes(name);
-let platform = 'all', catalogue = [], world = [], data, tab = 'projects', pass = '', dirty = false, busy = 0;
-const say = (t) => { $('msg').textContent = t; alertBar(t); };
+let platform = 'all', catalogue = [], world = [], data, tab = 'dashboard', pass = '', dirty = false, busy = 0;
+const say = (t) => { $('msg').textContent = t; $('msg').hidden = !t; clearTimeout(say.timer); if (t && !busy) say.timer = setTimeout(() => { $('msg').hidden = true; }, 6000); alertBar(t); };
 const alertBar = (t) => { $('save').textContent = busy ? 'Uploading…' : 'Save and publish'; $('save').disabled = busy > 0; };
 const changed = () => { dirty = true; };
 addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
@@ -128,15 +204,47 @@ function renderTexts() {
   $('items').replaceChildren(search, list);
 }
 
+const ICONS = { dashboard: '⌂', projects: '▦', services: '✦', gallery: '▣', skills: '⚡', experience: '◷', stats: '▥', countries: '◎', sections: '▤', pictures: '◉', contact: '✉', earth: '●', ai: '✧', other: '⚙', texts: '¶' };
+const greeting = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
+const go = (name) => { tab = name; render(); };
+
+function renderHome() {
+  const all = data.projects;
+  const done = all.filter((p) => p.image && p.liveUrl && p.description).length;
+  const percent = all.length ? Math.round((done / all.length) * 100) : 0;
+  const ring = el('div', { className: 'ring' }, el('div', {}, el('b', { textContent: percent + '%' }), el('small', { textContent: 'complete' })));
+  ring.style.background = 'conic-gradient(#c8ff00 ' + percent + '%, rgba(255,255,255,.14) 0)';
+  const hero = el('div', { className: 'hero' },
+    el('div', {},
+      el('div', { className: 'big' }, 'Your ', el('em', { textContent: 'portfolio' }), ' at a glance'),
+      el('p', { textContent: done + ' of ' + all.length + ' projects have an image, a live link and a description.' }),
+      el('div', { className: 'row' },
+        el('button', { className: 'main', textContent: '+ New project', onclick: () => { tab = 'projects'; platform = 'all'; $('add').click(); } }),
+        el('button', { textContent: 'Upload gallery images', onclick: () => go('gallery') }))),
+    ring);
+  const stats = ['projects', 'services', 'gallery', 'skills'].map((name, i) => {
+    const shop = data[name].filter((x) => x.platform === 'shopify').length;
+    return el('button', { className: 'stat' + (i === 2 ? ' on' : ''), onclick: () => go(name) },
+      el('span', { textContent: ICONS[name] + ' ' + name[0].toUpperCase() + name.slice(1) }),
+      el('span', { className: 'big', textContent: data[name].length }),
+      el('span', { textContent: name === 'skills' ? 'on the site' : (data[name].length - shop) + ' WordPress · ' + shop + ' Shopify' }));
+  });
+  $('items').replaceChildren(hero, el('div', { className: 'stats' }, ...stats));
+}
+
 function render(open) {
-  const names = [...Object.keys(FIELDS), ...Object.keys(SINGLE), 'texts'];
+  const names = ['dashboard', ...Object.keys(FIELDS), ...Object.keys(SINGLE), 'texts'];
+  const title = (name) => name === 'ai' ? 'AI section' : name[0].toUpperCase() + name.slice(1);
   $('tabs').replaceChildren(...names.map((name) => {
-    const b = el('button', { textContent: name[0].toUpperCase() + name.slice(1) + (FIELDS[name] ? ' (' + data[name].length + ')' : ''), onclick: () => { tab = name; render(); } });
+    const b = el('button', { onclick: () => { tab = name; render(); } }, el('span', { textContent: ICONS[name] || '•' }), title(name), el('b', { textContent: FIELDS[name] ? data[name].length : '' }));
     b.setAttribute('aria-pressed', name === tab);
     return b;
   }));
+  $('title').textContent = tab === 'dashboard' ? greeting() + ', Kawsar' : title(tab);
+  $('today').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   $('add').hidden = !FIELDS[tab];
   $('plat').replaceChildren();
+  if (tab === 'dashboard') return renderHome();
   if (tab === 'texts') return renderTexts();
   if (SINGLE[tab]) { $('items').replaceChildren(...SINGLE[tab].map((f) => field(data, f))); return; }
   const items = data[tab];
