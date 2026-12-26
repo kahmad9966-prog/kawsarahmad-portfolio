@@ -233,7 +233,7 @@ function mount(before){
   function row(l,o){return [String(l.code||'bd').toLowerCase(),String(l.name||''),+l.lat||0,+l.lon||0,o?o[4]:0,o?o[5]:-2.4];}
   if(D.hub&&D.hub.name)HUB=row(D.hub,HUB);
   if(D.locations&&D.locations.length){var old=LOCS;LOCS=D.locations.map(function(l){return row(l,old.filter(function(o){return o[1]===l.name})[0]);});}
-  [HUB].concat(LOCS).forEach(function(l){if(!FLAGS[l[0]])FLAGS[l[0]]='https://cdn.jsdelivr.net/npm/circle-flags@2.7.0/flags/'+l[0].replace(/[^a-z-]/g,'')+'.svg';});
+  [HUB].concat(LOCS).forEach(function(l){if(!FLAGS[l[0]])FLAGS[l[0]]='https://cdn.jsdelivr.net/npm/circle-flags@2.8.3/flags/'+l[0].replace(/[^a-z-]/g,'')+'.svg';});
   var sec=document.createElement('section');sec.id='globe';
   sec.innerHTML='<style>'+CSS+'</style><canvas class="gw-sky" aria-hidden="true"></canvas><h2>Global Presence</h2><p class="gw-sub">Based in Bangladesh, available for projects worldwide.</p>'+
     '<div class="gw-stage"><div class="gw-halo"></div><canvas aria-label="Interactive 3D globe"></canvas><div class="gw-pins"></div></div><div class="gw-wx"></div>';
