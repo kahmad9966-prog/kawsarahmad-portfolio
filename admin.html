@@ -65,6 +65,43 @@ body.open{overflow:hidden}body.open #shade{display:block;position:fixed;inset:0;
 .countries{max-height:300px;overflow:auto;margin-top:8px;display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .countries button{display:flex;align-items:center;gap:10px;text-align:left;border-radius:12px;font-weight:500}.countries button:disabled{opacity:.45;cursor:default}
 #items img.flag{display:inline-block;width:22px;height:22px;max-width:none;margin:0 8px 0 0;vertical-align:-6px;border-radius:50%}#items .countries img.flag{margin:0}
+#app{max-width:none;padding:0 0 90px;gap:0}
+aside{top:0;height:100vh;border-radius:0;width:240px}
+main{padding:0 24px}
+.bar{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:12px;margin:0 -24px 18px;padding:12px 84px 12px 24px;border-bottom:1px solid var(--line);background:var(--card);backdrop-filter:blur(14px)}
+.bar .crumb{margin-right:auto;color:var(--soft)}.bar .crumb b{color:var(--ink)}.bar input{width:220px}
+.bar a{border:1px solid var(--line);border-radius:12px;padding:9px 14px;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
+#theme{top:11px;right:20px}.head{padding-right:0}
+#tabs .group{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.55);margin-top:12px}
+#tabs .group::after{content:"▾";margin-left:auto}#tabs .group.closed::after{content:"▸"}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.tools input{max-width:280px}.tools .cols{margin-left:auto;display:flex;gap:4px}.tools .cols button{padding:6px 12px;border-radius:10px}.tools .cols button[aria-pressed=true]{background:var(--lime);color:#111113}
+.cards{display:grid;gap:18px;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
+.card{display:flex;flex-direction:column;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+#items .card img{width:100%;max-width:none;height:auto;aspect-ratio:16/9;max-height:none;object-fit:cover;border-radius:0;margin:0}
+.card .empty{aspect-ratio:16/9;display:grid;place-items:center;color:var(--soft);background:rgba(128,128,128,.12)}
+.card .info{padding:14px 16px;flex:1;min-width:0}.card h3{margin:0 0 4px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card p{margin:0;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.card .tags span{font-size:12px;border-radius:6px;padding:2px 8px;background:rgba(128,128,128,.16)}
+.card .foot{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line);align-items:center}.card .foot button{padding:6px 12px;border-radius:10px}.card .foot .edit{margin-left:auto}
+dialog{width:min(560px,94vw);max-height:90vh;border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff;color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog img{max-width:220px;max-height:140px;display:block;border-radius:10px;margin:8px 0}
+:root[data-theme=dark] dialog{background:#141b2c}
+:root[data-theme=dark] body{background:#0b0f1a}
+@media(max-width:1200px){.cards{grid-template-columns:repeat(min(var(--cols,4),3),minmax(0,1fr))}}
+@media(max-width:800px){#app{padding:0 0 90px}aside{width:min(270px,82vw)}main{display:block;padding:0 16px}#top{margin:0 0 14px}.bar{display:none}.cards{grid-template-columns:1fr}.tools .cols{display:none}#theme{top:10px;right:16px}}
+:root{--accent:#5c8a00}:root[data-theme=dark]{--accent:#c8ff00}
+.lead{color:var(--soft);margin:-8px 0 12px}
+.tile{display:block;text-align:left;border-radius:14px;padding:18px 16px 0;background:var(--card);border:1px solid var(--line);font-weight:400}.tile:hover{border-color:var(--accent)}
+.tile .top{display:flex;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}.tile i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;background:rgba(128,128,128,.15)}
+.tile b{display:block;font:800 30px/1.1 Kanit,sans-serif}.tile small{font-size:13px;color:var(--soft)}
+.tile .note{display:flex;justify-content:space-between;gap:8px;padding:10px 0;font-size:12px;color:var(--soft)}
+.panels{display:grid;grid-template-columns:3fr 2fr;gap:18px;margin-top:18px}.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}.panel h2{margin:0;font-size:18px}.panel p{margin:4px 0;color:var(--soft)}
+.bars{display:flex;align-items:flex-end;justify-content:space-around;gap:12px;height:210px;margin-top:10px;border-bottom:1px solid var(--line)}
+.bars div{display:flex;flex-direction:column;align-items:center}.bars i{display:block;width:34px;background:var(--lime)}.bars i.alt{background:#8b9cff}.bars small{color:var(--soft);padding:4px 0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}.panel .legend span{color:var(--accent)}.panel .legend .alt{color:#8b9cff}
+.donut{width:170px;height:170px;border-radius:50%;margin:18px auto;display:grid;place-items:center}.donut div{width:134px;height:134px;border-radius:50%;display:grid;place-content:center;text-align:center;background:#fff}.donut b{font:800 32px Kanit,sans-serif}
+:root[data-theme=dark] .donut div{background:#141b2c}
+@media(max-width:1000px){.panels{grid-template-columns:1fr}}
 </style>
 <button id="theme" type="button"></button>
 <form id="login"><h1>Kawsar<span style="color:#7a9c00">.</span> Dashboard</h1><label>Password<input id="pass" type="password" required autocomplete="current-password"></label><p><button class="main">Log in</button></p></form>
@@ -73,6 +110,7 @@ body.open{overflow:hidden}body.open #shade{display:block;position:fixed;inset:0;
   <div id="shade"></div>
   <aside><div class="brand">KAWSAR<i>.</i></div><nav id="tabs"></nav></aside>
   <main>
+    <div class="bar"><span class="crumb">Workspace › <b id="crumb"></b></span><input id="find" type="search" placeholder="Find a page…  Ctrl K" list="pages"><datalist id="pages"></datalist><a href="/" target="_blank">↗ Preview website</a></div>
     <div class="head"><div><h1 id="title"></h1><small id="today"></small></div><p class="tabs"><button id="add" class="main">+ Add new</button><span class="tabs" id="plat"></span></p></div>
     <div id="items"></div>
   </main>
@@ -80,13 +118,19 @@ body.open{overflow:hidden}body.open #shade{display:block;position:fixed;inset:0;
 <p id="msg" role="status" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:20;background:#c8ff00;border-radius:0 0 14px 14px;padding:6px 18px;margin:0;width:max-content;max-width:92vw"></p>
 <footer id="bar" hidden><button class="main" id="save">Save and publish</button><a href="/" target="_blank">View site</a></footer>
 <script>
+const jump = (value) => {
+  const hit = GROUPS.flatMap((g) => g[1]).find((n) => (n === 'ai' ? 'ai section' : n) === value.trim().toLowerCase());
+  if (hit) { document.getElementById('find').value = ''; go(hit); }
+};
+document.getElementById('find').oninput = (e) => jump(e.target.value);
+addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); document.getElementById('find').focus(); } });
 function drawer(open) {
   document.body.classList.toggle('open', open);
   document.getElementById('menu').setAttribute('aria-expanded', open);
 }
 document.getElementById('menu').onclick = () => drawer(true);
 document.getElementById('shade').onclick = () => drawer(false);
-document.getElementById('tabs').addEventListener('click', () => drawer(false), true);
+document.getElementById('tabs').addEventListener('click', (e) => { if (e.target.closest('button:not(.group)')) drawer(false); }, true);
 addEventListener('keydown', (e) => { if (e.key === 'Escape') drawer(false); });
 const MOON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 const SUN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -98,7 +142,7 @@ function setTheme(mode) {
 }
 let saved;
 try { saved = localStorage.getItem('dash-theme'); } catch {}
-setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+setTheme(saved || 'dark');
 document.getElementById('theme').onclick = () => {
   const mode = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   setTheme(mode);
@@ -209,41 +253,120 @@ function renderTexts() {
 
 const ICONS = { dashboard: '⌂', projects: '▦', services: '✦', gallery: '▣', skills: '⚡', experience: '◷', stats: '▥', countries: '◎', sections: '▤', pictures: '◉', contact: '✉', earth: '●', ai: '✧', other: '⚙', texts: '¶' };
 const greeting = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
-const go = (name) => { tab = name; render(); };
+const go = (name) => { tab = name; query = ''; render(); };
 
+let homeCols = 4;
+const viewButtons = (current, set) => el('div', { className: 'cols' }, ...[1, 2, 3, 4].map((n) => {
+  const b = el('button', { type: 'button', textContent: n, title: n + ' per row', onclick: () => set(n) });
+  b.setAttribute('aria-pressed', n === current);
+  return b;
+}));
+
+// Every number here comes from the saved content.
 function renderHome() {
-  const all = data.projects;
-  const done = all.filter((p) => p.image && p.liveUrl && p.description).length;
-  const percent = all.length ? Math.round((done / all.length) * 100) : 0;
-  const ring = el('div', { className: 'ring' }, el('div', {}, el('b', { textContent: percent + '%' }), el('small', { textContent: 'complete' })));
-  ring.style.background = 'conic-gradient(#c8ff00 ' + percent + '%, rgba(255,255,255,.14) 0)';
-  const hero = el('div', { className: 'hero' },
-    el('div', {},
-      el('div', { className: 'big' }, 'Your ', el('em', { textContent: 'portfolio' }), ' at a glance'),
-      el('p', { textContent: done + ' of ' + all.length + ' projects have an image, a live link and a description.' }),
-      el('div', { className: 'row' },
-        el('button', { className: 'main', textContent: '+ New project', onclick: () => { tab = 'projects'; platform = 'all'; $('add').click(); } }),
-        el('button', { textContent: 'Upload gallery images', onclick: () => go('gallery') }))),
-    ring);
-  const stats = ['projects', 'services', 'gallery', 'skills'].map((name, i) => {
-    const shop = data[name].filter((x) => x.platform === 'shopify').length;
-    return el('button', { className: 'stat' + (i === 2 ? ' on' : ''), onclick: () => go(name) },
-      el('span', { textContent: ICONS[name] + ' ' + name[0].toUpperCase() + name.slice(1) }),
-      el('span', { className: 'big', textContent: data[name].length }),
-      el('span', { textContent: name === 'skills' ? 'on the site' : (data[name].length - shop) + ' WordPress · ' + shop + ' Shopify' }));
-  });
-  $('items').replaceChildren(hero, el('div', { className: 'stats' }, ...stats));
+  const P = data.projects, plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
+  const shop = (list) => list.filter((x) => x.platform === 'shopify').length;
+  const cards = [
+    ['services', 'Total services', data.services.length, plural(shop(data.services), 'Shopify service')],
+    ['projects', 'Portfolio projects', P.length, plural(P.filter((p) => p.liveUrl).length, 'live link')],
+    ['gallery', 'Gallery images', data.gallery.length, shop(data.gallery) + ' Shopify · ' + (data.gallery.length - shop(data.gallery)) + ' WordPress'],
+    ['skills', 'Skills', data.skills.length, 'Shown on your site'],
+    ['experience', 'Experience', data.experience.length, data.experience[0]?.company || 'Add your work history'],
+    ['countries', 'Countries on the globe', data.countries.length, 'Edit the 3D earth'],
+    ['sections', 'Custom sections', data.sections.length, data.hidden.filter(Boolean).length + ' hidden'],
+  ];
+  const stats = el('div', { className: 'cards over' }, ...cards.map(([name, label, value, note]) => el('button', { type: 'button', className: 'tile', onclick: () => go(name) },
+    el('span', { className: 'top' }, el('i', { textContent: ICONS[name] }), el('span', {}, el('b', { textContent: String(value).padStart(2, '0') }), el('small', { textContent: label }))),
+    el('span', { className: 'note' }, el('span', { textContent: note }), el('span', { textContent: '›' })))));
+  stats.style.setProperty('--cols', homeCols);
+
+  const years = {};
+  P.forEach((p) => { const y = p.year || 'No year'; years[y] ||= [0, 0]; years[y][p.platform === 'shopify' ? 1 : 0]++; });
+  const max = Math.max(1, ...Object.values(years).map(([w, t]) => w + t));
+  const chart = el('div', { className: 'bars' }, ...Object.entries(years).sort().map(([year, [w, t]]) => {
+    const wp = el('i'), sp = el('i', { className: 'alt' });
+    wp.style.height = (w / max) * 150 + 'px'; sp.style.height = (t / max) * 150 + 'px';
+    return el('div', { title: year + ': ' + w + ' WordPress, ' + t + ' Shopify' }, el('b', { textContent: w + t }), sp, wp, el('small', { textContent: year }));
+  }));
+  const left = el('section', { className: 'panel' }, el('h2', { textContent: 'Projects by year' }), el('p', { textContent: plural(P.length, 'project') + ' in your portfolio' }), chart,
+    el('p', { className: 'legend' }, el('span', { textContent: '● WordPress' }), el('span', { className: 'alt', textContent: '● Shopify' })));
+
+  const parts = [['Projects', P.length, '#c8ff00'], ['Gallery', data.gallery.length, '#8b9cff'], ['Services', data.services.length, '#5eead4'], ['Skills', data.skills.length, '#f0abfc']];
+  const total = parts.reduce((n, x) => n + x[1], 0);
+  let at = 0;
+  const donut = el('div', { className: 'donut' }, el('div', {}, el('b', { textContent: total }), el('small', { textContent: 'Content items' })));
+  donut.style.background = total ? 'conic-gradient(' + parts.map(([, n, c]) => c + ' ' + (at / total) * 100 + '% ' + ((at += n) / total) * 100 + '%').join(',') + ')' : 'rgba(128,128,128,.2)';
+  const right = el('section', { className: 'panel' }, el('h2', { textContent: 'Content at a glance' }), el('p', { textContent: 'Everything your website is made of.' }), donut,
+    el('p', { className: 'legend' }, ...parts.map(([name, n, color]) => { const x = el('span', { textContent: '● ' + name + ' ' + n }); x.style.color = color === '#c8ff00' ? 'var(--accent)' : color; return x; })));
+
+  const views = viewButtons(homeCols, (n) => { homeCols = n; render(); });
+  $('items').replaceChildren(el('p', { className: 'lead', textContent: 'Your website and your work, all in one place.' }), el('div', { className: 'tools' }, views), stats, el('div', { className: 'panels' }, left, right));
+}
+
+const GROUPS = [['Workspace', ['dashboard']], ['Portfolio', ['projects', 'services', 'gallery', 'skills', 'experience']], ['Home page', ['pictures', 'stats', 'ai', 'earth', 'countries', 'sections']], ['Settings', ['contact', 'texts', 'other']]];
+const CARDS = ['projects', 'services', 'gallery', 'sections'];
+const shut = new Set();
+let query = '', cols = 4;
+
+function editor(item) {
+  const box = el('dialog');
+  const done = el('button', { className: 'main', type: 'button', textContent: 'Done', onclick: () => box.close() });
+  box.append(el('h2', { textContent: 'Edit', style: 'margin:0' }), ...FIELDS[tab].map((f) => field(item, f)), el('p', {}, done), el('small', { textContent: 'Press “Save and publish” to put changes on the site.' }));
+  box.addEventListener('close', () => { box.remove(); render(); });
+  document.body.append(box);
+  box.showModal();
+}
+
+function renderCards(open, items, shown, bulk) {
+  const grid = el('div', { className: 'cards' });
+  grid.style.setProperty('--cols', cols);
+  const draw = () => {
+    const list = shown.filter((x) => JSON.stringify([x.name, x.title, x.category, x.description, x.text]).toLowerCase().includes(query.toLowerCase()));
+    grid.replaceChildren(...list.map((item) => {
+      const src = item.image || item.src;
+      const name = item.name || item.title || 'Untitled';
+      const tags = [item.platform === 'shopify' ? 'Shopify' : tab === 'sections' ? item.after : 'WordPress', ...(item.stack || []).slice(0, 3), ...(tab === 'gallery' && item.category ? [item.category] : [])].filter((t, i, all) => t && all.indexOf(t) === i);
+      const move = (step) => { const to = list[list.indexOf(item) + step]; if (!to) return; const a = items.indexOf(item), b = items.indexOf(to); [items[a], items[b]] = [items[b], items[a]]; changed(); render(); };
+      return el('article', { className: 'card' },
+        src ? el('img', { src, alt: '', loading: 'lazy', onerror: (e) => e.target.replaceWith(el('div', { className: 'empty', textContent: 'Preview not available' })) }) : el('div', { className: 'empty', textContent: 'No image' }),
+        el('div', { className: 'info' }, el('h3', { textContent: name }), el('p', { textContent: item.description || item.text || item.category || '—' }), el('div', { className: 'tags' }, ...tags.map((t) => el('span', { textContent: t })))),
+        el('div', { className: 'foot' },
+          el('button', { textContent: '↑', title: 'Move up', onclick: () => move(-1) }),
+          el('button', { textContent: '↓', title: 'Move down', onclick: () => move(1) }),
+          el('button', { className: 'edit', textContent: '✎ Edit', onclick: () => editor(item) }),
+          el('button', { textContent: '🗑', title: 'Delete', onclick: (e) => {
+            // second tap confirms
+            if (e.target.textContent === '🗑') { e.target.textContent = 'Delete?'; return; }
+            items.splice(items.indexOf(item), 1); changed(); render();
+          } })));
+    }));
+  };
+  const search = el('input', { type: 'search', placeholder: 'Search ' + tab + '…', value: query, oninput: () => { query = search.value; draw(); } });
+  const views = el('div', { className: 'cols' }, ...[1, 2, 3, 4].map((n) => {
+    const b = el('button', { type: 'button', textContent: n, title: n + ' per row', onclick: () => { cols = n; render(); } });
+    b.setAttribute('aria-pressed', n === cols);
+    return b;
+  }));
+  draw();
+  $('items').replaceChildren(el('div', { className: 'tools' }, search, views), ...bulk, grid);
+  if (open) editor(open);
 }
 
 function render(open) {
   const names = ['dashboard', ...Object.keys(FIELDS), ...Object.keys(SINGLE), 'texts'];
   const title = (name) => name === 'ai' ? 'AI section' : name[0].toUpperCase() + name.slice(1);
-  $('tabs').replaceChildren(...names.map((name) => {
-    const b = el('button', { onclick: () => { tab = name; render(); } }, el('span', { textContent: ICONS[name] || '•' }), title(name), el('b', { textContent: FIELDS[name] ? data[name].length : '' }));
-    b.setAttribute('aria-pressed', name === tab);
-    return b;
+  $('tabs').replaceChildren(...GROUPS.flatMap(([label, list]) => {
+    const head = el('button', { type: 'button', className: 'group' + (shut.has(label) ? ' closed' : ''), textContent: label, onclick: () => { shut.has(label) ? shut.delete(label) : shut.add(label); render(); } });
+    const buttons = shut.has(label) ? [] : list.map((name) => {
+      const btn = el('button', { onclick: () => go(name) }, el('span', { textContent: ICONS[name] || '•' }), title(name), el('b', { textContent: FIELDS[name] ? data[name].length : '' }));
+      btn.setAttribute('aria-pressed', name === tab);
+      return btn;
+    });
+    return [head, ...buttons];
   }));
-  $('title').textContent = tab === 'dashboard' ? greeting() + ', Kawsar' : title(tab);
+  $('crumb').textContent = title(tab);
+  $('pages').replaceChildren(...names.map((n) => el('option', { value: title(n) })));
+  $('title').textContent = tab === 'dashboard' ? 'Website overview' : title(tab);
   $('today').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   $('add').hidden = !FIELDS[tab];
   $('plat').replaceChildren();
@@ -261,6 +384,7 @@ function render(open) {
   $('plat').replaceChildren(...filter);
   const picker = tab === 'countries' ? [el('details', { open: true }, el('summary', { textContent: 'Add a country' }), countryPicker(items))] : [];
   const bulk = tab === 'gallery' ? [el('label', {}, 'Upload many images at once' + (platform === 'all' ? ' (WordPress; choose Shopify above for Shopify)' : ' to ' + platform), bulkInput())] : [];
+  if (CARDS.includes(tab)) return renderCards(open, items, shown, bulk);
   $('items').replaceChildren(...bulk, ...picker, ...shown.map((item, i) => {
     // up and down move within the list on screen
     const move = (to) => { if (to < 0 || to >= shown.length) return; const a = items.indexOf(item), b = items.indexOf(shown[to]); items.splice(a, 1); items.splice(b, 0, item); changed(); render(); };
